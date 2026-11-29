@@ -59,18 +59,19 @@ The popup's **Suggested for this page** row checks each color against the page's
 - **Style**: fill, underline, or both
 
 ## 5. Auto-select advanced words and phrases
-Open the popup → **Auto-select**. All three modes are **on by default**:
+Open the popup → **Auto-select** → switch on **Turn on auto-select**. Auto-select is **off until you turn it on**, so nothing is marked on its own. Once it is on, the three modes below (all ticked by default) mark text on every page you visit:
 
 | Mode | Looks like | Marks |
 |---|---|---|
-| Advanced words | <span>cyan with a dotted underline</span> | academic, newspaper and IELTS band 7–9 vocabulary (B2 / C1 / C2) |
-| Advanced phrases | violet with a dashed underline | collocations and linking phrases, e.g. *shed light on* |
-| Writer check | red wavy underline | weak or wordy words such as *very* or *in order to*. Hover for a tip. |
+| Advanced words | cyan with a dotted underline (default) | academic, newspaper and IELTS band 7–9 vocabulary (B2 / C1 / C2) |
+| Advanced phrases | violet with a dashed underline (default) | collocations and linking phrases, e.g. *shed light on* |
+| Writer check | red wavy underline (default) | weak or wordy words such as *very* or *in order to*. Hover for a tip. |
 
 - **Mark words from level:** *All levels* is selected by default. To narrow it down, click one or more of **B2**, **C1** or **C2**; click *All levels* to go back.
 - **Click an auto-marked word** to hear it 🔊, **+ Save** it to your own highlights, or **Ignore** it so it is never marked again.
 - **Page vocabulary level** shows how many advanced words the page uses per 1,000 words. A higher number means a harder text.
-- Cyan and violet are **reserved** for auto-select, so you can't use them for your own highlights.
+- **Change the colors:** under each mode there is a row of small color dots. Click one to change that mode's color, and the page updates straight away. Words can be cyan, lime, sky, peach, mint or grey; phrases can be violet, rose, lavender, apricot, pale lime or light grey; writer check can be red, orange, purple or blue.
+- The colors you choose for auto-select are **reserved**, so they can't be added as your own highlight colors, and auto marks never look like your own highlights. Every option keeps dark text easy to read.
 
 ## 6. Choose which websites it runs on
 - **Turn off for one site:** popup → *Turn off here* at the top.

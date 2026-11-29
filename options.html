@@ -63,12 +63,12 @@
           <div class="box-actions"></div>
         </div>
         <div class="box" data-box="words">
-          <div class="box-head"><span class="dot" style="background:#99E9F2;border-bottom:2px dotted #0B7285"></span><h3>Auto · Advanced words</h3><span class="pill" data-count></span></div>
+          <div class="box-head"><span class="dot" style="background:var(--aw-bg);border-bottom:2px dotted var(--aw-line)"></span><h3>Auto · Advanced words</h3><span class="pill" data-count></span></div>
           <textarea spellcheck="false" readonly></textarea>
           <div class="box-actions"></div>
         </div>
         <div class="box" data-box="phrases">
-          <div class="box-head"><span class="dot" style="background:#EEBEFA;border-bottom:2px dashed #862E9C"></span><h3>Auto · Phrases</h3><span class="pill" data-count></span></div>
+          <div class="box-head"><span class="dot" style="background:var(--ap-bg);border-bottom:2px dashed var(--ap-line)"></span><h3>Auto · Phrases</h3><span class="pill" data-count></span></div>
           <textarea spellcheck="false" readonly></textarea>
           <div class="box-actions"></div>
         </div>
@@ -118,6 +118,7 @@
         </div>
         <div class="card">
           <h2>Auto-select</h2>
+          <label class="check"><input type="checkbox" data-bool="autoEnabled"> <b>Turn on auto-select</b> (off until you switch it on)</label>
           <label class="check"><input type="checkbox" data-bool="autoWords"> Mark advanced words on every page</label>
           <label class="check"><input type="checkbox" data-bool="autoPhrases"> Mark advanced phrases on every page</label>
           <label class="check"><input type="checkbox" data-bool="writerCheck"> Writer check (weak / wordy words)</label>

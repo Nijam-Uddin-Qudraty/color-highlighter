@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2.0.0 – 2026-11-30
+- "Turn on auto-select" master switch: auto-select stays off until the user turns it on
+- Choose the color of each auto-select mode (6 word colors, 6 phrase colors, 4 writer-check colors); chosen colors are reserved
 - "No color" swatch moved to the front of the page color bar and made clearer
 - Simple prompts renamed "AI Dictionary" and "AI Translation (বাংলা)": word, pronunciation, type, meaning, family, synonyms, antonyms
 - Detection ignores extra spaces, line breaks, non-breaking spaces and curly apostrophes; highlights restore even if the page's spacing changes

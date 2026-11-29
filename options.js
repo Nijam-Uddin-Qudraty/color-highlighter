@@ -116,8 +116,8 @@ function renderOverview() {
   const pages = new Set(mine.map(h => pageId(h.key)).concat(autoPages.map(p => pageId(p.key))));
   $('stats').innerHTML = [
     { n: mine.length, l: 'My highlights', c: '#FFE066' },
-    { n: words.length, l: 'Auto words found', c: '#99E9F2' },
-    { n: phrases.length, l: 'Auto phrases found', c: '#EEBEFA' },
+    { n: words.length, l: 'Auto words found', c: 'var(--aw-bg)' },
+    { n: phrases.length, l: 'Auto phrases found', c: 'var(--ap-bg)' },
     { n: pages.size, l: 'Pages', c: '#8CE99A' }
   ].map(s => `<div class="stat" style="--c:${s.c}"><div class="n">${s.n}</div><div class="l">${s.l}</div></div>`).join('');
 
@@ -221,8 +221,8 @@ function renderList() {
       row.querySelector('[data-a=del]').onclick = () => updateHighlight(h, null);
     } else {
       const isW = state.listKind === 'words';
-      const st = isW ? 'background:#99E9F2;border-bottom:2px dotted #0B7285' : 'background:#EEBEFA;border-bottom:2px dashed #862E9C';
-      row.innerHTML = `<span class="bar" style="background:${isW ? '#99E9F2' : '#EEBEFA'}"></span>
+      const st = isW ? 'background:var(--aw-bg);border-bottom:2px dotted var(--aw-line)' : 'background:var(--ap-bg);border-bottom:2px dashed var(--ap-line)';
+      row.innerHTML = `<span class="bar" style="background:${isW ? 'var(--aw-bg)' : 'var(--ap-bg)'}"></span>
         <div><div class="text"><mark style="${st}">${esc(h.text)}</mark>${h.lv ? `<span class="lv">${h.lv}</span>` : ''}<span class="lv">${h.n}× · ${h.pages.size} page${h.pages.size === 1 ? '' : 's'}</span></div>
         ${h.ctx ? `<div class="ctx">“${esc(h.ctx.slice(0, 240))}”</div>` : ''}
         <div class="src"><a href="${esc(h.first.url)}" target="_blank" rel="noopener">${esc(h.first.title || hostOf(h.first.url))}</a></div></div>
@@ -275,6 +275,7 @@ function renderSettings() {
 }
 
 function render() {
+  HLX.applyAutoCssVars(settings);
   aggregate();
   renderOverview();
   renderFilters();

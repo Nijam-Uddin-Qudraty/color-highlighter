@@ -117,7 +117,7 @@
 
   function styleAuto(m, kind) {
     const st = m.style;
-    const c = HLX.AUTO[kind];
+    const c = HLX.autoStyle(settings, kind);
     imp(st, 'padding', '0');
     imp(st, 'margin', '0');
     imp(st, 'cursor', 'pointer');
@@ -195,7 +195,7 @@
 
   // ---------- auto selection ----------
   function autoWanted() {
-    return active && (settings.autoWords || settings.autoPhrases || settings.writerCheck);
+    return active && settings.autoEnabled && (settings.autoWords || settings.autoPhrases || settings.writerCheck);
   }
 
   function clearAuto() {
@@ -606,7 +606,7 @@
     return false;
   });
 
-  const AUTO_KEYS = ['autoWords', 'autoPhrases', 'writerCheck', 'levels', 'ignoredWords'];
+  const AUTO_KEYS = ['autoEnabled', 'autoWords', 'autoPhrases', 'writerCheck', 'levels', 'ignoredWords', 'autoColor'];
   const SITE_KEYS = ['enabled', 'siteMode', 'blockedSites', 'allowedSites'];
   const changed = (a, b, keys) => keys.some(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
 

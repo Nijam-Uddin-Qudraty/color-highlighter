@@ -108,25 +108,33 @@
   <!-- ===== Auto tab ===== -->
   <div class="tab" id="tab-auto" hidden>
     <section>
-      <h2>Auto-select on every page</h2>
+      <label class="master" id="masterRow">
+        <span class="ml"><b>Turn on auto-select</b><small id="masterHint">Off — nothing is marked automatically. Turn on to mark advanced words, phrases and weak words.</small></span>
+        <span class="switch"><input type="checkbox" id="autoEnabled"><span></span></span>
+      </label>
+      <div class="auto-modes" id="autoModes">
+      <h2>Modes and colors</h2>
       <label class="auto-row">
         <span class="auto-sample word">ubiquitous</span>
         <span class="auto-label"><b>Advanced words</b><small>Academic, newspaper & IELTS band 7–9 vocabulary</small></span>
         <span class="auto-count" id="cWords">0</span>
         <input type="checkbox" id="autoWords">
       </label>
+      <div class="cpick" data-kind="word"></div>
       <label class="auto-row">
         <span class="auto-sample phrase">shed light on</span>
         <span class="auto-label"><b>Advanced phrases</b><small>Collocations & linking phrases</small></span>
         <span class="auto-count" id="cPhrases">0</span>
         <input type="checkbox" id="autoPhrases">
       </label>
+      <div class="cpick" data-kind="phrase"></div>
       <label class="auto-row">
         <span class="auto-sample weak">very good</span>
         <span class="auto-label"><b>Writer check</b><small>Weak, wordy & overused words (for writers)</small></span>
         <span class="auto-count" id="cWeak">0</span>
         <input type="checkbox" id="writerCheck">
       </label>
+      <div class="cpick" data-kind="weak"></div>
       <div class="opt">
         <label>Mark words from level</label>
         <div class="seg" id="levelPick">
@@ -136,6 +144,7 @@
           <button data-lv="C2">C2</button>
         </div>
         <p class="tiny">All levels are marked by default. Pick one or more levels to narrow it down.</p>
+      </div>
       </div>
     </section>
 

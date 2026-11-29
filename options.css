@@ -46,8 +46,8 @@ code { background: var(--soft); padding: 1px 5px; border-radius: 4px; font-size:
 .brow .fill { height: 100%; border-radius: 7px; min-width: 2px; }
 .brow .v { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cloud { display: flex; flex-wrap: wrap; gap: 6px; }
-.cloud span { background: #99E9F2; color: #111; border-bottom: 2px dotted #0B7285; border-radius: 4px; padding: 2px 8px; cursor: pointer; }
-.cloud span small { color: #0B7285; font-weight: 700; margin-left: 4px; }
+.cloud span { background: var(--aw-bg, #99E9F2); color: #111; border-bottom: 2px dotted var(--aw-line, #0B7285); border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+.cloud span small { color: var(--aw-line, #0B7285); font-weight: 700; margin-left: 4px; }
 .recent { display: grid; gap: 6px; }
 .recent .r { display: flex; gap: 10px; align-items: baseline; }
 .recent mark { color: #111; border-radius: 3px; padding: 0 4px; }

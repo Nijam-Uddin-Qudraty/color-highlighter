@@ -32,13 +32,14 @@ It's built for IELTS candidates, English learners, writers and journalists. Ever
 ### Auto-selection (reserved colors)
 | Mode | Look | What it marks |
 |---|---|---|
-| **Advanced words** | cyan + dotted underline | about 900 academic, newspaper and IELTS band 7–9 words, tagged **B2 / C1 / C2** |
-| **Advanced phrases** | violet + dashed underline | about 160 collocations and linking phrases (*shed light on, play a pivotal role…*) |
-| **Writer check** | red wavy underline | weak, wordy or overused words (*very, in order to, due to the fact that…*), with a tip for each |
+| **Advanced words** | cyan + dotted underline (changeable) | about 900 academic, newspaper and IELTS band 7–9 words, tagged **B2 / C1 / C2** |
+| **Advanced phrases** | violet + dashed underline (changeable) | about 160 collocations and linking phrases (*shed light on, play a pivotal role…*) |
+| **Writer check** | red wavy underline (changeable) | weak, wordy or overused words (*very, in order to, due to the fact that…*), with a tip for each |
 
-- Cyan and violet are **reserved**: you can't choose them for normal highlights, so auto-selected text is never confused with your own. Both colors keep dark text at AAA contrast.
+- Auto-select is **off until you switch on "Turn on auto-select"** in the popup, so nothing is marked without your say-so.
+- **Pick each mode's color** from a row of accessible presets in the popup. The chosen colors are **reserved**: you can't use them for normal highlights, so auto-selected text is never confused with your own.
 - Click an auto-marked word to **pronounce** it, **+ Save** it to your own words, or **Ignore** it so it's never marked again.
-- All three modes are **on by default**. *Mark words from level* is set to **All levels**; pick B2, C1 and/or C2 to narrow it down.
+- Once auto-select is on, all three modes are ticked by default. *Mark words from level* is set to **All levels**; pick B2, C1 and/or C2 to narrow it down.
 - The popup shows the **page vocabulary level**: how many B2/C1/C2 words the page uses per 1,000 words.
 
 ### Site control

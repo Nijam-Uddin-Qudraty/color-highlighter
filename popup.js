@@ -202,6 +202,20 @@ function renderOptions() {
   $('opacity').value = settings.opacity;
   $('opacityVal').textContent = Math.round(settings.opacity * 100) + '%';
   $('showToolbar').checked = settings.showToolbar;
+  $('autoEnabled').checked = settings.autoEnabled;
+  $('masterRow').classList.toggle('on', settings.autoEnabled);
+  $('autoModes').classList.toggle('off', !settings.autoEnabled);
+  $('masterHint').textContent = settings.autoEnabled
+    ? 'On — marking the modes ticked below on every page you visit.'
+    : 'Off — nothing is marked automatically. Turn on to mark advanced words, phrases and weak words.';
+  HLX.applyAutoCssVars(settings);
+  document.querySelectorAll('.cpick').forEach(box => {
+    const kind = box.dataset.kind;
+    const cur = Number((settings.autoColor || {})[kind]) || 0;
+    box.innerHTML = HLX.AUTO_PRESETS[kind].map((p, i) => kind === 'weak'
+      ? `<button class="weak${i === cur ? ' on' : ''}" data-i="${i}" title="${p.name}" style="--c:${p.line}"></button>`
+      : `<button class="${i === cur ? 'on' : ''}" data-i="${i}" title="${p.name}" style="background:${p.color}"></button>`).join('');
+  });
   $('autoWords').checked = settings.autoWords;
   $('autoPhrases').checked = settings.autoPhrases;
   $('writerCheck').checked = settings.writerCheck;
@@ -219,7 +233,7 @@ function renderAuto() {
   $('cWeak').textContent = a ? a.weak : 0;
   const box = $('levels');
   box.innerHTML = '';
-  if (!a || !settings.autoWords) { $('levelNote').textContent = 'Turn on Advanced words to measure this page.'; return; }
+  if (!a || !settings.autoEnabled || !settings.autoWords) { $('levelNote').textContent = 'Turn on auto-select (with Advanced words) to measure this page.'; return; }
   const max = Math.max(1, a.levels.B2, a.levels.C1, a.levels.C2);
   ['B2', 'C1', 'C2'].forEach(lv => {
     const n = a.levels[lv] || 0;
@@ -302,7 +316,17 @@ async function init() {
   });
   $('opacity').addEventListener('input', e => save({ opacity: Number(e.target.value) }));
   $('showToolbar').addEventListener('change', e => save({ showToolbar: e.target.checked }));
-  ['autoWords', 'autoPhrases', 'writerCheck'].forEach(k =>
+  document.querySelectorAll('.cpick').forEach(box => box.addEventListener('click', async e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const kind = box.dataset.kind;
+    const pick = HLX.AUTO_PRESETS[kind][Number(b.dataset.i)];
+    if (kind !== 'weak' && settings.palette.some(p => p.color.toUpperCase() === pick.color.toUpperCase())) {
+      return toast(`${pick.name} is one of your highlight colors — remove it there first.`);
+    }
+    await save({ autoColor: Object.assign({}, settings.autoColor, { [kind]: Number(b.dataset.i) }) });
+  }));
+  ['autoEnabled', 'autoWords', 'autoPhrases', 'writerCheck'].forEach(k =>
     $(k).addEventListener('change', async e => { await save({ [k]: e.target.checked }); refreshInfo(500); }));
   document.querySelectorAll('.seg[data-key]').forEach(seg => seg.addEventListener('click', async e => {
     const b = e.target.closest('button');
@@ -340,7 +364,7 @@ async function init() {
   $('guideLink').href = HLX.GUIDE_URL;
   $('addColor').addEventListener('click', async () => {
     const color = $('newColor').value.toUpperCase();
-    if (HLX.isReserved(color)) return toast('That color is reserved for auto-select.');
+    if (HLX.isReserved(color, settings)) return toast('That color is used by auto-select. Pick another, or change the auto-select color.');
     const name = ($('newName').value.trim() || color).slice(0, 24);
     const i = settings.palette.findIndex(p => p.color.toUpperCase() === color);
     if (i >= 0) {
@@ -364,7 +388,7 @@ async function init() {
     if (src === 'auto') {
       const a = info && info.auto;
       items = a ? a.wordList.concat(a.phraseList) : [];
-      if (!items.length) return toast('Turn on Advanced words or phrases first.');
+      if (!items.length) return toast('Turn on auto-select first.');
     } else {
       items = ((info && info.list) || []).map(h => ({ text: h.text, ctx: h.ctx }));
       if (!items.length) return toast('No highlights on this page yet.');

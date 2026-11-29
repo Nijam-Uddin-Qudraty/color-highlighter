@@ -26,14 +26,51 @@ globalThis.HLX = globalThis.HLX || (() => {
     { color: '#5F3DC4', name: 'Indigo' }
   ];
 
-  // Reserved colors for auto-selection. Users cannot pick these for normal highlights.
-  // Both keep dark text above WCAG AAA contrast.
-  const AUTO = {
-    word: { color: '#99E9F2', line: '#0B7285', name: 'Auto · Advanced words' },
-    phrase: { color: '#EEBEFA', line: '#862E9C', name: 'Auto · Phrases' },
-    weak: { color: 'transparent', line: '#E03131', name: 'Writer check' }
+  // Auto-selection colors. The user picks one preset per mode; the chosen fill colors are
+  // reserved (cannot be used for normal highlights). Every fill keeps dark text at WCAG AAA.
+  const AUTO_PRESETS = {
+    word: [
+      { color: '#99E9F2', line: '#0B7285', name: 'Cyan' },
+      { color: '#D8F5A2', line: '#5C940D', name: 'Lime' },
+      { color: '#D0EBFF', line: '#1864AB', name: 'Sky' },
+      { color: '#FFD8A8', line: '#D9480F', name: 'Peach' },
+      { color: '#C3FAE8', line: '#087F5B', name: 'Mint' },
+      { color: '#E9ECEF', line: '#495057', name: 'Grey' }
+    ],
+    phrase: [
+      { color: '#EEBEFA', line: '#862E9C', name: 'Violet' },
+      { color: '#FCC2D7', line: '#A61E4D', name: 'Rose' },
+      { color: '#D0BFFF', line: '#5F3DC4', name: 'Lavender' },
+      { color: '#FFE8CC', line: '#E8590C', name: 'Apricot' },
+      { color: '#E9FAC8', line: '#5C940D', name: 'Pale lime' },
+      { color: '#F1F3F5', line: '#343A40', name: 'Light grey' }
+    ],
+    weak: [
+      { color: 'transparent', line: '#E03131', name: 'Red' },
+      { color: 'transparent', line: '#F76707', name: 'Orange' },
+      { color: 'transparent', line: '#9C36B5', name: 'Purple' },
+      { color: 'transparent', line: '#1971C2', name: 'Blue' }
+    ]
   };
-  const RESERVED = [AUTO.word.color, AUTO.phrase.color];
+  const AUTO_NAMES = { word: 'Auto · Advanced words', phrase: 'Auto · Phrases', weak: 'Writer check' };
+
+  // Current style for an auto mode: { color, line, name }
+  function autoStyle(s, kind) {
+    const list = AUTO_PRESETS[kind];
+    const i = Number(((s && s.autoColor) || {})[kind]) || 0;
+    return Object.assign({}, list[i] || list[0], { label: AUTO_NAMES[kind] });
+  }
+  // Back-compat object with the default styles.
+  const AUTO = { word: autoStyle(null, 'word'), phrase: autoStyle(null, 'phrase'), weak: autoStyle(null, 'weak') };
+
+  // Sets CSS variables used by the popup and dashboard to draw auto-select samples.
+  function applyAutoCssVars(s, el) {
+    const st = (el || document.documentElement).style;
+    const w = autoStyle(s, 'word'), p = autoStyle(s, 'phrase'), k = autoStyle(s, 'weak');
+    st.setProperty('--aw-bg', w.color); st.setProperty('--aw-line', w.line);
+    st.setProperty('--ap-bg', p.color); st.setProperty('--ap-line', p.line);
+    st.setProperty('--wk-line', k.line);
+  }
 
   const REPO_URL = 'https://github.com/Nijam-Uddin-Qudraty/color-highlighter';
   const GUIDE_URL = REPO_URL + '/blob/main/docs/GUIDE.md';
@@ -83,9 +120,11 @@ Words:
     siteMode: 'all',       // 'all' = everywhere except blockedSites, 'only' = only allowedSites
     blockedSites: [],
     allowedSites: [],
-    autoWords: true,
+    autoEnabled: false,    // master switch: nothing is auto-marked until the user turns this on
+    autoWords: true,       // modes used once auto-select is on
     autoPhrases: true,
     writerCheck: true,
+    autoColor: { word: 0, phrase: 0, weak: 0 }, // index into AUTO_PRESETS
     levels: ['B2', 'C1', 'C2'], // CEFR levels marked by auto words (all by default)
     ignoredWords: [],
     includeContext: false, // add the source sentence to AI prompts
@@ -136,8 +175,9 @@ Words:
     return !(s.blockedSites || []).some(d => hostMatches(host, d));
   }
 
-  function isReserved(hex) {
-    return RESERVED.includes(String(hex).toUpperCase());
+  function isReserved(hex, s) {
+    const up = String(hex).toUpperCase();
+    return [autoStyle(s, 'word').color, autoStyle(s, 'phrase').color].includes(up);
   }
 
   function hexToRgb(hex) {
@@ -191,8 +231,8 @@ Words:
 
   function colorName(settings, hex) {
     const up = String(hex).toUpperCase();
-    if (up === AUTO.word.color) return AUTO.word.name;
-    if (up === AUTO.phrase.color) return AUTO.phrase.name;
+    if (up === autoStyle(settings, 'word').color) return AUTO_NAMES.word;
+    if (up === autoStyle(settings, 'phrase').color) return AUTO_NAMES.phrase;
     const p = (settings.palette || []).concat(CANDIDATES).find(c => c.color.toUpperCase() === up);
     return p ? p.name : up;
   }
@@ -245,7 +285,7 @@ Words:
   }
 
   return {
-    DEFAULT_PALETTE, CANDIDATES, DEFAULT_SETTINGS, AUTO, RESERVED, REPO_URL, GUIDE_URL, PROMPT_EN, PROMPT_BN, normalizeDomain,
+    DEFAULT_PALETTE, CANDIDATES, DEFAULT_SETTINGS, AUTO, AUTO_PRESETS, AUTO_NAMES, autoStyle, applyAutoCssVars, REPO_URL, GUIDE_URL, PROMPT_EN, PROMPT_BN, normalizeDomain,
     getSettings, saveSettings, pageKey, hostMatches, siteEnabled, isReserved,
     hexToRgb, rgbToHex, parseCssColor, luminance, contrast, blend, bestTextColor, rating, colorName,
     buildPrompt, speak, sentenceAround, sendToTab
