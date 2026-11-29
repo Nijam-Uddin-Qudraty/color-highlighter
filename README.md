@@ -75,6 +75,11 @@ Both templates can be edited in Dashboard → Settings. How the word and phrase 
 
 It also works in **Microsoft Edge** (`edge://extensions`), **Brave**, **Opera** and other Chromium browsers.
 
+### Firefox
+Use **`color-highlighter-firefox.zip`** from [Releases](https://github.com/Nijam-Uddin-Qudraty/color-highlighter/releases); the Chrome zip won't work in Firefox. Firefox 140 or newer is required.
+- **Try it:** open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → choose the zip. It stays until Firefox restarts.
+- **Install it permanently:** use the version published on addons.mozilla.org once it's available.
+
 ## Update to a new version
 
 Your highlights and settings are stored in the browser, **not** in the folder, so updating keeps them.
@@ -109,7 +114,8 @@ wordlists.js      built-in advanced words (CEFR), phrases, writer-check patterns
 popup.*           toolbar popup (Highlight / Auto-select / This page)
 options.*         Word dashboard
 icons/            extension icons
-store/            Chrome Web Store / Edge Add-ons listing text
+store/            Chrome Web Store / Edge / Firefox listing text
+scripts/build.js  builds the Chrome and Firefox zips
 docs/GUIDE.md     step-by-step user guide
 ```
 
@@ -120,10 +126,11 @@ Issues and pull requests are welcome, especially:
 - prompt templates for other languages (Hindi, Urdu, Arabic, Spanish…)
 - bug reports with the page URL where something didn't work
 
-To make a release zip, run this in PowerShell from the repo folder:
+To build the release zips (requires Node.js), run this from the repo folder:
 ```powershell
-Compress-Archive -Path manifest.json,*.js,*.html,*.css,icons -DestinationPath dist\color-highlighter.zip -Force
+node scripts/build.js
 ```
+It creates `dist/color-highlighter.zip` (Chrome, Edge, Opera, Brave) and `dist/color-highlighter-firefox.zip` (Firefox, with a Firefox-specific manifest). Don't zip the folder by hand with Windows' *Compress-Archive*: it writes `\` in file paths, and addons.mozilla.org rejects that.
 
 ## License
 

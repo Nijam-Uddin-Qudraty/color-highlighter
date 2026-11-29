@@ -2,27 +2,59 @@
   "manifest_version": 3,
   "name": "Color Highlighter – Vocabulary Builder",
   "version": "2.0.0",
-  "description": "Highlight words on any page in colors, auto-find advanced IELTS/academic words and phrases, and turn them into AI learning prompts (English & Bangla).",
-  "permissions": ["storage", "unlimitedStorage", "contextMenus", "activeTab", "scripting", "tabs"],
-  "host_permissions": ["<all_urls>"],
-  "background": { "service_worker": "background.js" },
+  "description": "Highlight words in colors, auto-find advanced IELTS and academic vocabulary, and look them up with AI Dictionary (English & Bangla).",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_popup": "popup.html",
     "default_title": "Color Highlighter",
-    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
-  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
-  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["shared.js", "wordlists.js", "content.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "shared.js",
+        "wordlists.js",
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
   "commands": {
     "highlight-selection": {
-      "suggested_key": { "default": "Alt+Shift+H" },
+      "suggested_key": {
+        "default": "Alt+Shift+H"
+      },
       "description": "Highlight the selected text with the active color"
     }
   }

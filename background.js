@@ -1,4 +1,5 @@
-importScripts('shared.js');
+// Chrome loads this as a service worker (needs importScripts); Firefox loads shared.js first via manifest.
+if (typeof importScripts === 'function') importScripts('shared.js');
 
 async function buildMenus() {
   const s = await HLX.getSettings();

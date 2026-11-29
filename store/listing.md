@@ -1,6 +1,6 @@
 # Store listing (Chrome Web Store / Microsoft Edge Add-ons)
 
-Upload `dist/color-highlighter.zip`. Copy the fields below into the developer dashboard.
+Run `node scripts/build.js`, then upload **`dist/color-highlighter.zip`** to Chrome, Edge or Opera, and **`dist/color-highlighter-firefox.zip`** to Firefox. Copy the fields below into each developer dashboard.
 
 **Name:** Color Highlighter – Vocabulary Builder
 
@@ -46,5 +46,13 @@ Highlight and collect words and phrases on web pages to help users learn vocabul
 | Microsoft Edge Add-ons | Free | https://partner.microsoft.com/dashboard/microsoftedge |
 | Chrome Web Store | One-time US$5 developer fee | https://chrome.google.com/webstore/devconsole |
 | Opera Add-ons | Free | https://addons.opera.com/developer |
+| Firefox Add-ons (AMO) | Free | https://addons.mozilla.org/developers/ |
+
+### Firefox (AMO) notes
+- Upload `color-highlighter-firefox.zip`, **not** the Chrome zip.
+- Add-on ID: `color-highlighter@nijam-uddin-qudraty`. Keep it the same for every update.
+- Data collection: the manifest declares **none**, matching PRIVACY.md.
+- If AMO asks for source code: no build step or minification is used, so the zip *is* the source. Answer "No".
+- Reviewers may see warnings about `innerHTML`. All page text inserted that way is escaped first, and these are warnings, not errors.
 
 Chrome users can also install the Edge or Opera build manually, and every Chromium browser can use the GitHub release zip via "Load unpacked".

@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2.0.0 – 2026-11-30
+- Firefox build (`color-highlighter-firefox.zip`): event-page background, add-on ID, "no data collected" declaration; zips now use forward-slash paths
+- `node scripts/build.js` builds both Chrome and Firefox zips
 - "Turn on auto-select" master switch: auto-select stays off until the user turns it on
 - Choose the color of each auto-select mode (6 word colors, 6 phrase colors, 4 writer-check colors); chosen colors are reserved
 - "No color" swatch moved to the front of the page color bar and made clearer
