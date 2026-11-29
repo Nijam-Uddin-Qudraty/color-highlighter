@@ -1,0 +1,192 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Word Dashboard – Color Highlighter</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon48.png" alt=""><div><h1>Word Dashboard</h1><p id="summary">Loading…</p></div></div>
+    <a id="starBtn" class="star-btn" target="_blank" rel="noopener">★ Star on GitHub</a>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="boxes">Word boxes</button>
+    <button data-tab="list">All words</button>
+    <button data-tab="settings">Settings</button>
+    <button data-tab="help">Help & updates</button>
+  </nav>
+
+  <main>
+    <!-- ===== Overview ===== -->
+    <section class="tab" id="tab-overview">
+      <div class="stats" id="stats"></div>
+      <div class="grid2">
+        <div class="card"><h2>My highlights by color</h2><div id="chartColors" class="bars"></div></div>
+        <div class="card"><h2>Auto-found words by level</h2><div id="chartLevels" class="bars"></div></div>
+      </div>
+      <div class="card"><h2>Most frequent advanced words you've met</h2><div id="topWords" class="cloud"></div></div>
+      <div class="card"><h2>Recent highlights</h2><div id="recent" class="recent"></div></div>
+    </section>
+
+    <!-- ===== Word boxes ===== -->
+    <section class="tab" id="tab-boxes" hidden>
+      <div class="card filters">
+        <div class="frow">
+          <div class="fcol wide">
+            <div class="label">My colors</div>
+            <div id="colorFilters" class="chips"></div>
+          </div>
+          <div class="fcol">
+            <div class="label">Auto word level</div>
+            <div id="levelFilters" class="chips"></div>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fcol"><div class="label">Website / page</div><select id="siteFilter"></select></div>
+          <div class="fcol"><div class="label">Search</div><input type="search" id="search" placeholder="Type to search…"></div>
+        </div>
+        <div class="frow opts">
+          <label>Separator <input type="text" id="separator" size="4"></label>
+          <label><input type="checkbox" id="groupByColor"> Group my words by color</label>
+          <label><input type="checkbox" id="uniqueOnly"> Remove duplicates</label>
+          <label><input type="checkbox" id="includeContext"> Add source sentence to AI prompts</label>
+        </div>
+      </div>
+
+      <div class="boxes">
+        <div class="box" data-box="mine">
+          <div class="box-head"><span class="dot multi"></span><h3>My selections</h3><span class="pill" data-count></span></div>
+          <textarea spellcheck="false" readonly></textarea>
+          <div class="box-actions"></div>
+        </div>
+        <div class="box" data-box="words">
+          <div class="box-head"><span class="dot" style="background:#99E9F2;border-bottom:2px dotted #0B7285"></span><h3>Auto · Advanced words</h3><span class="pill" data-count></span></div>
+          <textarea spellcheck="false" readonly></textarea>
+          <div class="box-actions"></div>
+        </div>
+        <div class="box" data-box="phrases">
+          <div class="box-head"><span class="dot" style="background:#EEBEFA;border-bottom:2px dashed #862E9C"></span><h3>Auto · Phrases</h3><span class="pill" data-count></span></div>
+          <textarea spellcheck="false" readonly></textarea>
+          <div class="box-actions"></div>
+        </div>
+        <div class="box merged" data-box="merged">
+          <div class="box-head"><span class="dot merge">⇄</span><h3>Merged</h3><span class="pill" data-count></span></div>
+          <div class="merge-opts">
+            <label><input type="checkbox" data-merge="mine" checked> My selections</label>
+            <label><input type="checkbox" data-merge="words" checked> Auto words</label>
+            <label><input type="checkbox" data-merge="phrases" checked> Auto phrases</label>
+          </div>
+          <textarea spellcheck="false" readonly></textarea>
+          <div class="box-actions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== All words list ===== -->
+    <section class="tab" id="tab-list" hidden>
+      <div class="card">
+        <div class="list-head">
+          <div class="seg" id="listKind">
+            <button data-kind="mine" class="on">My highlights</button>
+            <button data-kind="words">Auto words</button>
+            <button data-kind="phrases">Auto phrases</button>
+          </div>
+          <input type="search" id="listSearch" placeholder="Search…">
+          <button id="bulkDelete" class="ghost danger">Delete shown</button>
+        </div>
+        <div id="list" class="list"></div>
+        <p id="empty" class="empty" hidden>Nothing here yet. Highlight text on any page or turn on auto-select in the popup.</p>
+      </div>
+    </section>
+
+    <!-- ===== Settings ===== -->
+    <section class="tab" id="tab-settings" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h2>Where the extension runs</h2>
+          <div class="seg" data-key="siteMode">
+            <button data-val="all">All sites except blocked</button>
+            <button data-val="only">Only sites I choose</button>
+          </div>
+          <div class="label" id="sitesLabel">Blocked sites (one per line)</div>
+          <textarea id="sites" class="small-ta" placeholder="example.com&#10;news.site.org"></textarea>
+          <p class="tiny">Subdomains are included: <code>bbc.co.uk</code> also covers <code>www.bbc.co.uk</code>.</p>
+          <button id="saveSites" class="primary">Save sites</button>
+        </div>
+        <div class="card">
+          <h2>Auto-select</h2>
+          <label class="check"><input type="checkbox" data-bool="autoWords"> Mark advanced words on every page</label>
+          <label class="check"><input type="checkbox" data-bool="autoPhrases"> Mark advanced phrases on every page</label>
+          <label class="check"><input type="checkbox" data-bool="writerCheck"> Writer check (weak / wordy words)</label>
+          <div class="label">Lowest level to mark</div>
+          <div class="seg" data-key="minLevel">
+            <button data-val="B2">B2+</button><button data-val="C1">C1+</button><button data-val="C2">C2</button>
+          </div>
+          <div class="label">Ignored words (never auto-marked, one per line)</div>
+          <textarea id="ignored" class="small-ta"></textarea>
+          <button id="saveIgnored" class="primary">Save ignored words</button>
+          <p class="tiny" id="listInfo"></p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>AI prompt templates</h2>
+        <p class="tiny">Use <code>{{ITEMS}}</code> where the word list should go. Leave as is for the default Cambridge-style prompts.</p>
+        <div class="grid2">
+          <div><div class="label">English prompt</div><textarea id="promptEn" class="prompt-ta"></textarea></div>
+          <div><div class="label">Bangla prompt</div><textarea id="promptBn" class="prompt-ta"></textarea></div>
+        </div>
+        <div class="btn-row">
+          <button id="savePrompts" class="primary">Save prompts</button>
+          <button id="resetPrompts" class="ghost">Reset to default</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Your data</h2>
+        <p class="tiny">Everything is stored only in this browser (extension storage). Export a backup before reinstalling.</p>
+        <div class="btn-row wrap">
+          <button id="exportBtn" class="ghost">Export backup (.json)</button>
+          <label class="ghost file">Import backup<input type="file" id="importFile" accept="application/json"></label>
+          <button id="clearAuto" class="ghost danger">Clear auto-found history</button>
+          <button id="clearAll" class="ghost danger">Delete all my highlights</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Help ===== -->
+    <section class="tab" id="tab-help" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h2>How to use</h2>
+          <ol class="steps">
+            <li>Select text on any page → click a color in the small bar.</li>
+            <li>Click a highlight to recolor, pronounce, copy or remove it. Select across highlights → ⌫ to remove many.</li>
+            <li>Popup → <b>Auto-select</b> marks advanced words (cyan) and phrases (violet) automatically. Click one → <b>+ Save</b> or <b>Ignore</b>.</li>
+            <li>Here in <b>Word boxes</b>, filter and copy your lists or an AI prompt (English or বাংলা) and paste it into ChatGPT, Claude or Gemini.</li>
+            <li>Turn the extension off for a site from the popup, or choose "Only sites I choose" in Settings.</li>
+          </ol>
+          <p class="tiny">Shortcut: <b>Alt+Shift+H</b> highlights the selection with your active color.</p>
+        </div>
+        <div class="card">
+          <h2>How to update the extension</h2>
+          <ol class="steps">
+            <li>Download the latest <b>color-highlighter.zip</b> from the GitHub Releases page.</li>
+            <li>Unzip it and <b>replace the files</b> in the same folder you installed from (keep the folder path the same).</li>
+            <li>Open <code>chrome://extensions</code> and click the <b>↻ reload</b> icon on Color Highlighter.</li>
+            <li>Reload open tabs. Your highlights and settings stay — they live in browser storage, not in the folder.</li>
+          </ol>
+          <p class="tiny">Using git? <code>git pull</code> in the folder, then reload the extension. Do not click "Remove" — that deletes your saved highlights (export a backup first if you must).</p>
+          <p class="tiny" id="versionInfo"></p>
+          <a id="repoLink" class="star-btn inline" target="_blank" rel="noopener">★ Star the project on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="wordlists.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
