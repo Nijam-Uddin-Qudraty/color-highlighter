@@ -195,7 +195,7 @@
     if (!autoWanted() || !W) return;
     const idx = buildIndex();
     const ignored = new Set((settings.ignoredWords || []).map(w => w.toLowerCase()));
-    const minL = LEVEL_ORDER[settings.minLevel] || 2;
+    const lvSet = new Set(Array.isArray(settings.levels) && settings.levels.length ? settings.levels : ['B2', 'C1', 'C2']);
     let budget = MAX_AUTO_MARKS - document.querySelectorAll('mark.' + AUTO_CLASS).length;
     const PRI = { phrase: 3, word: 2, weak: 1 };
 
@@ -216,7 +216,7 @@
         const re = /[A-Za-z][A-Za-z'’-]{3,}/g;
         while ((m = re.exec(text))) {
           const lk = W.lookup(m[0].replace(/['’]s$/, ''));
-          if (lk && LEVEL_ORDER[lk.level] >= minL && !ignored.has(lk.head)) {
+          if (lk && lvSet.has(lk.level) && !ignored.has(lk.head)) {
             hits.push({ s: m.index, e: m.index + m[0].length, kind: 'word', head: lk.head, level: lk.level });
           }
         }
@@ -436,10 +436,9 @@
         data-color="${p.color}" title="${escHtml(p.name)}" style="background:${p.color}"></button>`).join('');
     let body = '';
     if (toolbarMode === 'selection') {
-      body = swatches + (idsInSelection().length
-        ? `<span class="div"></span><button class="act" data-act="erase" title="Remove highlights in selection">⌫</button>` : '');
+      body = swatches + `<button class="act clearsw" data-act="erase" title="Transparent — remove highlights in the selection"></button>`;
     } else if (toolbarMode === 'mark') {
-      body = swatches + `<span class="div"></span>
+      body = swatches + `<button class="act clearsw" data-act="delete" title="Transparent — remove this highlight"></button><span class="div"></span>
         <button class="act" data-act="speak" title="Pronounce">🔊</button>
         <button class="act" data-act="copy" title="Copy text">⧉</button>
         <button class="act" data-act="delete" title="Remove highlight">✕</button>`;
@@ -464,6 +463,9 @@
         .act{background:transparent;border:0;color:#e8eaed;cursor:pointer;font-size:14px;min-width:24px;height:24px;border-radius:6px;padding:0 4px}
         .act.wide{font-size:12px;font-weight:600;padding:0 7px;background:rgba(255,255,255,.08)}
         .act:hover{background:rgba(255,255,255,.16)}
+        .act.clearsw{width:20px;height:20px;min-width:20px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.35);
+          background:linear-gradient(135deg,transparent 45%,#ff6b6b 45%,#ff6b6b 55%,transparent 55%),repeating-conic-gradient(#fff 0 25%,#cfd4da 0 50%) 0 0/8px 8px}
+        .act.clearsw:hover{transform:scale(1.15);background-color:transparent}
         .info{font-size:12px;padding:0 4px;max-width:260px;line-height:1.3}
         .info b{color:#99E9F2;margin-left:4px}
       </style>
@@ -592,7 +594,7 @@
     return false;
   });
 
-  const AUTO_KEYS = ['autoWords', 'autoPhrases', 'writerCheck', 'minLevel', 'ignoredWords'];
+  const AUTO_KEYS = ['autoWords', 'autoPhrases', 'writerCheck', 'levels', 'ignoredWords'];
   const SITE_KEYS = ['enabled', 'siteMode', 'blockedSites', 'allowedSites'];
   const changed = (a, b, keys) => keys.some(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
 

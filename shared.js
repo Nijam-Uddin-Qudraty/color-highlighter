@@ -36,6 +36,7 @@ globalThis.HLX = globalThis.HLX || (() => {
   const RESERVED = [AUTO.word.color, AUTO.phrase.color];
 
   const REPO_URL = 'https://github.com/Nijam-Uddin-Qudraty/color-highlighter';
+  const GUIDE_URL = REPO_URL + '/blob/main/docs/GUIDE.md';
 
   const PROMPT_EN = `You are my English vocabulary tutor. For every word or phrase in the list below, use the Cambridge Dictionary as your main source (use Oxford Learner's or Merriam-Webster only if Cambridge does not list it) and give:
 
@@ -80,10 +81,10 @@ Keep it well formatted with a heading per word. Here is my list:
     siteMode: 'all',       // 'all' = everywhere except blockedSites, 'only' = only allowedSites
     blockedSites: [],
     allowedSites: [],
-    autoWords: false,
-    autoPhrases: false,
-    writerCheck: false,
-    minLevel: 'C1',        // lowest CEFR level marked by auto words: B2 | C1 | C2
+    autoWords: true,
+    autoPhrases: true,
+    writerCheck: true,
+    levels: ['B2', 'C1', 'C2'], // CEFR levels marked by auto words (all by default)
     ignoredWords: [],
     includeContext: true,
     promptEn: '',          // empty = default template
@@ -116,6 +117,15 @@ Keep it well formatted with a heading per word. Here is my list:
     domain = String(domain).trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^\*\./, '').replace(/^www\./, '');
     host = String(host).toLowerCase().replace(/^www\./, '');
     return !!domain && (host === domain || host.endsWith('.' + domain));
+  }
+
+  // Turns a pasted link or typed domain into a bare domain: 'https://www.bbc.com/news' -> 'bbc.com'
+  function normalizeDomain(input) {
+    let d = String(input || '').trim().toLowerCase();
+    if (!d) return '';
+    try { if (/^[a-z]+:\/\//.test(d)) d = new URL(d).hostname; } catch (e) { /* not a URL */ }
+    d = d.replace(/^[a-z]+:\/\//, '').replace(/[\/?#:].*$/, '').replace(/^\*\./, '').replace(/^www\./, '');
+    return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d) || d === 'localhost' ? d : '';
   }
 
   function siteEnabled(s, host) {
@@ -233,7 +243,7 @@ Keep it well formatted with a heading per word. Here is my list:
   }
 
   return {
-    DEFAULT_PALETTE, CANDIDATES, DEFAULT_SETTINGS, AUTO, RESERVED, REPO_URL, PROMPT_EN, PROMPT_BN,
+    DEFAULT_PALETTE, CANDIDATES, DEFAULT_SETTINGS, AUTO, RESERVED, REPO_URL, GUIDE_URL, PROMPT_EN, PROMPT_BN, normalizeDomain,
     getSettings, saveSettings, pageKey, hostMatches, siteEnabled, isReserved,
     hexToRgb, rgbToHex, parseCssColor, luminance, contrast, blend, bestTextColor, rating, colorName,
     buildPrompt, speak, sentenceAround, sendToTab

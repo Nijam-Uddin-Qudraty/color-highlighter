@@ -4,6 +4,8 @@ A free Chrome extension for highlighting words and sentences on any web page in 
 
 It's built for IELTS candidates, English learners, writers and journalists. Everything stays in your own browser: no account, no server, no tracking.
 
+> 📖 **New here? Read the [step-by-step guide](docs/GUIDE.md).**
+>
 > ⭐ **If this helps you, please [star the repo](https://github.com/Nijam-Uddin-Qudraty/color-highlighter)**. It helps other learners find it.
 
 ---
@@ -14,8 +16,8 @@ It's built for IELTS candidates, English learners, writers and journalists. Ever
 - **Select text → pick a color** from the small floating bar. You can also right-click → *Highlight selection*, or press **Alt+Shift+H**.
 - **Highlights stay put.** They're saved in the extension's storage and come back every time you open the page, including on pages that load content dynamically.
 - **Removing highlights:**
-  - Click a highlight → **✕** removes it.
-  - Select across several highlights → **⌫** removes all of them.
+  - Click a highlight → the **transparent (checkered) circle** or **✕** removes it.
+  - Select across several highlights → the **transparent circle** removes all of them. The popup has the same **No color** option under *Suggested*.
   - The popup's *This page* tab has a list where you can remove items one by one, or clear the whole page.
 - **Click a highlight** to change its color, hear it pronounced, or copy it.
 
@@ -36,11 +38,12 @@ It's built for IELTS candidates, English learners, writers and journalists. Ever
 
 - Cyan and violet are **reserved**: you can't choose them for normal highlights, so auto-selected text is never confused with your own. Both colors keep dark text at AAA contrast.
 - Click an auto-marked word to **pronounce** it, **+ Save** it to your own words, or **Ignore** it so it's never marked again.
-- Choose the lowest level to mark: B2+, C1+ or C2 only.
+- All three modes are **on by default**. *Mark words from level* is set to **All levels**; pick B2, C1 and/or C2 to narrow it down.
 - The popup shows the **page vocabulary level**: how many B2/C1/C2 words the page uses per 1,000 words.
 
 ### Site control
-- Turn the extension **off for the current site** with one click, or switch to **"Only sites I choose"** so it runs only on the domains you list (e.g. `bbc.com`, `nature.com`).
+- Turn the extension **off for the current site** with one click, or switch to **"Only sites I choose"** so it runs only on the domains you list.
+- **Paste any link** (e.g. `https://www.bbc.com/news`) into the popup and it saves just the domain (`bbc.com`). The popup shows the last two sites you added; the full list is in the dashboard.
 
 ### Word dashboard
 - **Overview:** totals, highlights by color, auto words by level, the advanced words you meet most often, and your recent highlights.
@@ -61,6 +64,8 @@ The prompts ask the AI to use the **Cambridge Dictionary** (falling back to Oxfo
 The **Bangla prompt** adds the বাংলা অর্থ, a Bangla explanation, Bangla translations of the examples, and the closest **Bangla synonyms, each with its plain English word in brackets**, e.g. প্রচুর (plenty).
 
 Copy a prompt, then paste it into ChatGPT, Claude, Gemini or any other AI chat.
+
+For a walkthrough of every feature, see the **[guide](docs/GUIDE.md)**.
 
 ---
 
@@ -109,6 +114,7 @@ popup.*           toolbar popup (Highlight / Auto-select / This page)
 options.*         Word dashboard
 icons/            extension icons
 store/            Chrome Web Store / Edge Add-ons listing text
+docs/GUIDE.md     step-by-step user guide
 ```
 
 ## Contributing

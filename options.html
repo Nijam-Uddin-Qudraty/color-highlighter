@@ -121,9 +121,11 @@
           <label class="check"><input type="checkbox" data-bool="autoWords"> Mark advanced words on every page</label>
           <label class="check"><input type="checkbox" data-bool="autoPhrases"> Mark advanced phrases on every page</label>
           <label class="check"><input type="checkbox" data-bool="writerCheck"> Writer check (weak / wordy words)</label>
-          <div class="label">Lowest level to mark</div>
-          <div class="seg" data-key="minLevel">
-            <button data-val="B2">B2+</button><button data-val="C1">C1+</button><button data-val="C2">C2</button>
+          <div class="label">Levels to mark (all by default)</div>
+          <div class="lv-checks">
+            <label><input type="checkbox" data-level="B2"> B2</label>
+            <label><input type="checkbox" data-level="C1"> C1</label>
+            <label><input type="checkbox" data-level="C2"> C2</label>
           </div>
           <div class="label">Ignored words (never auto-marked, one per line)</div>
           <textarea id="ignored" class="small-ta"></textarea>
@@ -168,6 +170,7 @@
             <li>Turn the extension off for a site from the popup, or choose "Only sites I choose" in Settings.</li>
           </ol>
           <p class="tiny">Shortcut: <b>Alt+Shift+H</b> highlights the selection with your active color.</p>
+          <a id="guideBtn" class="star-btn inline" target="_blank" rel="noopener">📖 Open the full guide on GitHub</a>
         </div>
         <div class="card">
           <h2>How to update the extension</h2>

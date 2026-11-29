@@ -115,3 +115,29 @@ footer { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; 
 .toast { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); background: var(--fg); color: var(--bg);
   padding: 6px 12px; border-radius: 6px; font-size: 12px; white-space: nowrap; z-index: 9; }
 .toast .undo { background: transparent; border: 0; color: inherit; text-decoration: underline; font-weight: 700; padding: 0 0 0 6px; }
+
+/* ---- v2 refinements ---- */
+.suggested { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.sug .chip.clear-chip { color: #495057;
+  background: linear-gradient(135deg, transparent 46%, #ff6b6b 46%, #ff6b6b 54%, transparent 54%),
+              repeating-conic-gradient(#fff 0 25%, #dee2e6 0 50%) 0 0 / 10px 10px; }
+.colors-compact { padding: 8px 0; }
+.colors-compact h2 { margin-bottom: 6px; }
+.palette-row { display: flex; align-items: center; gap: 6px; }
+.palette-row .palette { flex: 1; gap: 5px; margin: 0; }
+.palette-row .sw { width: 20px; height: 20px; border-width: 2px; }
+.palette-row .sw:hover::after { top: 24px; }
+.mini { border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 6px; padding: 3px 8px; font-size: 12px; height: 26px; flex: none; }
+.mini:hover:not(:disabled) { background: var(--soft); }
+.mini.primary-mini { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+.mini:disabled { opacity: .45; cursor: default; }
+.site-add { margin-top: 8px; padding: 8px; border: 1px dashed var(--line); border-radius: 8px; }
+.site-add > label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+.site-add input[type=text] { height: 30px; }
+.site-add code { background: var(--soft); padding: 0 4px; border-radius: 3px; font-size: 11px; }
+.recent-sites { display: grid; gap: 4px; margin-top: 6px; }
+.site-chip { display: flex; align-items: center; justify-content: space-between; background: var(--soft); border-radius: 6px; padding: 2px 4px 2px 8px; font-size: 12px; }
+.small-link { margin-top: 6px; font-size: 11px; }
+.tip { font-size: 11px; color: var(--muted); background: var(--soft); border-radius: 8px; padding: 7px 9px; margin: 8px 0 0; line-height: 1.5; }
+.tip .link { font-size: 11px; }
+.tip a { color: var(--fg); font-weight: 600; }

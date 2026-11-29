@@ -101,6 +101,51 @@ function renderSuggested() {
     b.addEventListener('click', () => setActive(p.color, p.name));
     box.appendChild(b);
   });
+  // Transparent "no color" option: removes highlights in the selection.
+  const clear = document.createElement('button');
+  clear.className = 'sug clear';
+  clear.title = 'Transparent — remove highlights from the selected text';
+  clear.innerHTML = '<span class="chip clear-chip">Aa</span><span class="meta">No color</span>';
+  clear.addEventListener('click', erase);
+  box.appendChild(clear);
+}
+
+async function erase() {
+  if (!tab || !info) return toast('Not available on this page.');
+  try {
+    const r = await HLX.sendToTab(tab.id, { type: 'eraseSelection' });
+    toast(r && r.removed ? `Removed ${r.removed} highlight${r.removed === 1 ? '' : 's'}` : 'Select highlighted text on the page first.');
+    refreshInfo();
+  } catch (e) { toast('Not available on this page.'); }
+}
+
+function activeSites() {
+  return (settings.siteMode === 'only' ? settings.allowedSites : settings.blockedSites) || [];
+}
+
+function renderSites() {
+  const only = settings.siteMode === 'only';
+  $('siteListLabel').textContent = only ? 'Add a site where it should run' : 'Add a site where it should NOT run';
+  const list = activeSites();
+  const recent = list.slice(-2).reverse();
+  const box = $('recentSites');
+  box.innerHTML = recent.length
+    ? `<div class="tiny">Last added (${list.length} total):</div>` + recent.map(d =>
+      `<div class="site-chip"><span>${esc(d)}</span><button class="icon" data-d="${esc(d)}" title="Remove">✕</button></div>`).join('')
+    : `<div class="tiny">${only ? 'No sites yet — the extension is off everywhere until you add one.' : 'No blocked sites.'}</div>`;
+  box.querySelectorAll('[data-d]').forEach(b => b.onclick = async () => {
+    const key = only ? 'allowedSites' : 'blockedSites';
+    await save({ [key]: activeSites().filter(x => x !== b.dataset.d) });
+    refreshInfo(300);
+  });
+  $('allSitesLink').hidden = list.length <= 2;
+}
+
+function renderLevels() {
+  const lv = Array.isArray(settings.levels) && settings.levels.length ? settings.levels : ['B2', 'C1', 'C2'];
+  const all = lv.length === 3;
+  document.querySelectorAll('#levelPick button').forEach(b =>
+    b.classList.toggle('on', b.dataset.lv === 'all' ? all : (!all && lv.includes(b.dataset.lv))));
 }
 
 function renderPalette() {
@@ -160,9 +205,11 @@ function renderOptions() {
   $('autoWords').checked = settings.autoWords;
   $('autoPhrases').checked = settings.autoPhrases;
   $('writerCheck').checked = settings.writerCheck;
-  document.querySelectorAll('.seg').forEach(seg => {
+  document.querySelectorAll('.seg[data-key]').forEach(seg => {
     seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', settings[seg.dataset.key] === b.dataset.val));
   });
+  renderLevels();
+  renderSites();
 }
 
 function renderAuto() {
@@ -179,7 +226,8 @@ function renderAuto() {
     box.insertAdjacentHTML('beforeend', `<div class="lvl"><b>${lv}</b><div class="track"><div class="fill" style="width:${n / max * 100}%;opacity:${lv === 'B2' ? .5 : lv === 'C1' ? .75 : 1}"></div></div><span>${n}</span></div>`);
   });
   const per = a.totalWords ? (a.words / a.totalWords * 1000).toFixed(1) : 0;
-  const lvNote = settings.minLevel === 'B2' ? '' : ` (B2 words hidden — level set to ${settings.minLevel}+)`;
+  const lvs = Array.isArray(settings.levels) ? settings.levels : [];
+  const lvNote = lvs.length && lvs.length < 3 ? ` (showing ${lvs.join(' + ')} only)` : '';
   $('levelNote').textContent = `${a.words} unique advanced words in ~${a.totalWords} words — ${per} per 1,000${lvNote}. Higher = harder text.`;
 }
 
@@ -256,12 +304,40 @@ async function init() {
   $('showToolbar').addEventListener('change', e => save({ showToolbar: e.target.checked }));
   ['autoWords', 'autoPhrases', 'writerCheck'].forEach(k =>
     $(k).addEventListener('change', async e => { await save({ [k]: e.target.checked }); refreshInfo(500); }));
-  document.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', async e => {
+  document.querySelectorAll('.seg[data-key]').forEach(seg => seg.addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b) return;
     await save({ [seg.dataset.key]: b.dataset.val });
-    if (seg.dataset.key === 'minLevel' || seg.dataset.key === 'siteMode') refreshInfo(500);
+    if (seg.dataset.key === 'siteMode') refreshInfo(500);
   }));
+  // Levels: "All levels" or any combination of B2 / C1 / C2.
+  $('levelPick').addEventListener('click', async e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const cur = Array.isArray(settings.levels) && settings.levels.length ? settings.levels : ['B2', 'C1', 'C2'];
+    let next;
+    if (b.dataset.lv === 'all') next = ['B2', 'C1', 'C2'];
+    else if (cur.length === 3) next = [b.dataset.lv];           // from "all" -> only this level
+    else next = cur.includes(b.dataset.lv) ? cur.filter(x => x !== b.dataset.lv) : cur.concat(b.dataset.lv);
+    if (!next.length) next = ['B2', 'C1', 'C2'];
+    await save({ levels: ['B2', 'C1', 'C2'].filter(x => next.includes(x)) });
+    refreshInfo(500);
+  });
+  const addSite = async () => {
+    const d = HLX.normalizeDomain($('siteInput').value);
+    if (!d) return toast('Paste a link or a domain like bbc.com');
+    const key = settings.siteMode === 'only' ? 'allowedSites' : 'blockedSites';
+    const list = activeSites().filter(x => x !== d);
+    await save({ [key]: list.concat(d) });
+    $('siteInput').value = '';
+    toast(`Added ${d}`);
+    refreshInfo(300);
+  };
+  $('siteAdd').addEventListener('click', addSite);
+  $('siteInput').addEventListener('keydown', e => { if (e.key === 'Enter') addSite(); });
+  $('allSitesLink').addEventListener('click', () => chrome.runtime.openOptionsPage());
+  $('tipDash').addEventListener('click', () => chrome.runtime.openOptionsPage());
+  $('guideLink').href = HLX.GUIDE_URL;
   $('addColor').addEventListener('click', async () => {
     const color = $('newColor').value.toUpperCase();
     if (HLX.isReserved(color)) return toast('That color is reserved for auto-select.');
@@ -280,11 +356,7 @@ async function init() {
     $('addColor').textContent = 'Add';
   });
   $('highlightBtn').addEventListener('click', highlight);
-  $('eraseBtn').addEventListener('click', async () => {
-    const r = await HLX.sendToTab(tab.id, { type: 'eraseSelection' });
-    toast(r && r.removed ? `Removed ${r.removed} highlight${r.removed === 1 ? '' : 's'}` : 'Select text that contains highlights first.');
-    refreshInfo();
-  });
+  $('eraseBtn').addEventListener('click', erase);
 
   document.querySelectorAll('[data-prompt]').forEach(b => b.addEventListener('click', () => {
     const [src, lang] = b.dataset.prompt.split('-');

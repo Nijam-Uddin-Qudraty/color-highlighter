@@ -263,6 +263,8 @@ function renderSettings() {
   document.querySelectorAll('#tab-settings .seg').forEach(seg =>
     seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', settings[seg.dataset.key] === b.dataset.val)));
   document.querySelectorAll('[data-bool]').forEach(c => { c.checked = !!settings[c.dataset.bool]; });
+  const lv = Array.isArray(settings.levels) && settings.levels.length ? settings.levels : ['B2', 'C1', 'C2'];
+  document.querySelectorAll('[data-level]').forEach(c => { c.checked = lv.includes(c.dataset.level); });
   const only = settings.siteMode === 'only';
   $('sitesLabel').textContent = only ? 'Allowed sites — the extension runs only here (one per line)' : 'Blocked sites — the extension never runs here (one per line)';
   if (document.activeElement !== $('sites')) $('sites').value = (only ? settings.allowedSites : settings.blockedSites).join('\n');
@@ -287,6 +289,7 @@ async function init() {
   await loadAll();
   $('starBtn').href = HLX.REPO_URL;
   $('repoLink').href = HLX.REPO_URL;
+  $('guideBtn').href = HLX.GUIDE_URL;
   $('versionInfo').textContent = `Installed version: ${chrome.runtime.getManifest().version}`;
   $('separator').value = settings.separator;
   $('groupByColor').checked = settings.groupByColor;
@@ -333,6 +336,11 @@ async function init() {
     if (b) HLX.saveSettings({ [seg.dataset.key]: b.dataset.val });
   }));
   document.querySelectorAll('[data-bool]').forEach(c => c.onchange = () => HLX.saveSettings({ [c.dataset.bool]: c.checked }));
+  document.querySelectorAll('[data-level]').forEach(c => c.onchange = () => {
+    let next = [...document.querySelectorAll('[data-level]')].filter(x => x.checked).map(x => x.dataset.level);
+    if (!next.length) { next = ['B2', 'C1', 'C2']; toast('At least one level is needed — all levels selected'); }
+    HLX.saveSettings({ levels: next });
+  });
   const lines = v => [...new Set(v.split(/[\n,]+/).map(s => s.trim().toLowerCase()).filter(Boolean))];
   $('saveSites').onclick = async () => {
     const list = lines($('sites').value).map(s => s.replace(/^https?:\/\//, '').replace(/\/.*$/, ''));

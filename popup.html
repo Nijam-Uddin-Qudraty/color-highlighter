@@ -37,14 +37,13 @@
       <div id="suggested" class="suggested"></div>
     </section>
 
-    <section>
-      <h2>Your colors</h2>
-      <div id="palette" class="palette"></div>
-      <div class="btn-row">
-        <button id="highlightBtn" class="primary">Highlight selection</button>
-        <button id="eraseBtn" class="ghost" title="Removes any highlight inside the selected text">⌫ Remove</button>
+    <section class="colors-compact">
+      <div class="row-title"><h2>Your colors</h2></div>
+      <div class="palette-row">
+        <div id="palette" class="palette"></div>
+        <button id="highlightBtn" class="mini primary-mini" title="Highlight the selected text with the active color">Highlight</button>
+        <button id="eraseBtn" class="mini" title="Remove highlights inside the selected text">⌫</button>
       </div>
-      <p class="tiny">To remove one highlight, click it on the page → ✕. To remove several, select across them → ⌫.</p>
     </section>
 
     <section>
@@ -80,7 +79,16 @@
           <button data-val="all">All sites (except blocked)</button>
           <button data-val="only">Only sites I choose</button>
         </div>
-        <p class="tiny">Edit the site lists in Dashboard → Settings.</p>
+        <div class="site-add">
+          <label id="siteListLabel" for="siteInput">Add a site you want</label>
+          <div class="add">
+            <input type="text" id="siteInput" placeholder="Paste a link, e.g. https://www.bbc.com/news">
+            <button id="siteAdd">Add</button>
+          </div>
+          <p class="tiny">Paste any link or type a domain, e.g. <code>bbc.com</code> or <code>https://www.nature.com/articles/xyz</code>. Only the domain is saved.</p>
+          <div id="recentSites" class="recent-sites"></div>
+          <button id="allSitesLink" class="link small-link">See all sites in the dashboard →</button>
+        </div>
       </div>
       <div class="opt check">
         <label><input type="checkbox" id="showToolbar"> Show color bar when I select text</label>
@@ -121,11 +129,13 @@
       </label>
       <div class="opt">
         <label>Mark words from level</label>
-        <div class="seg" data-key="minLevel">
-          <button data-val="B2">B2 and up</button>
-          <button data-val="C1">C1 and up</button>
-          <button data-val="C2">C2 only</button>
+        <div class="seg" id="levelPick">
+          <button data-lv="all">All levels</button>
+          <button data-lv="B2">B2</button>
+          <button data-lv="C1">C1</button>
+          <button data-lv="C2">C2</button>
         </div>
+        <p class="tiny">All levels are marked by default. Pick one or more levels to narrow it down.</p>
       </div>
     </section>
 
@@ -163,6 +173,8 @@
       </div>
     </section>
   </div>
+
+  <p class="tip">💡 See all your saved words, charts and AI prompts in the <button id="tipDash" class="link">Dashboard</button>. New here? Read the <a id="guideLink" target="_blank" rel="noopener">step-by-step guide</a>.</p>
 
   <footer>
     <a id="starLink" class="star" target="_blank" rel="noopener">★ Star on GitHub</a>

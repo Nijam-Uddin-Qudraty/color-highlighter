@@ -1,6 +1,12 @@
 # Changelog
 
 ## 2.0.0 – 2026-11-30
+- Transparent "No color" option in the color suggestions and the page color bar removes highlights
+- "Only sites I choose": paste a link or domain to add it; the popup shows the last two added, the dashboard shows all
+- Word levels: "All levels" by default, or pick any mix of B2 / C1 / C2
+- All auto-select modes are on by default
+- More compact "Your colors" row
+- Tip linking to the dashboard and the new step-by-step guide (docs/GUIDE.md)
 - Auto-selection of advanced words (about 900, tagged B2/C1/C2) and phrases (about 160) in reserved cyan and violet colors
 - Writer check: marks weak, wordy and overused words, with tips
 - Click an auto-found word to pronounce it, save it to your words, or ignore it

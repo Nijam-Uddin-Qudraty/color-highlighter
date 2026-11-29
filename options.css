@@ -124,3 +124,6 @@ button { font: inherit; cursor: pointer; }
 .empty { color: var(--muted); text-align: center; padding: 20px; }
 .steps { padding-left: 20px; margin: 0; display: grid; gap: 6px; }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 8px; z-index: 9; }
+
+.lv-checks { display: flex; gap: 16px; }
+.lv-checks label { display: flex; gap: 6px; align-items: center; }
