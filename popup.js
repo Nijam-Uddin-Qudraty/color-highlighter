@@ -369,7 +369,7 @@ async function init() {
       items = ((info && info.list) || []).map(h => ({ text: h.text, ctx: h.ctx }));
       if (!items.length) return toast('No highlights on this page yet.');
     }
-    copy(HLX.buildPrompt(lang, items, settings), `${lang === 'bn' ? 'Bangla' : 'English'} prompt copied — paste it into your AI chat`);
+    copy(HLX.buildPrompt(lang, items, settings), `${lang === 'bn' ? 'AI Translation (Bangla)' : 'AI Dictionary'} copied — paste it into your AI chat`);
   }));
   $('copyPage').addEventListener('click', () => copy(((info && info.list) || []).map(h => h.text).join(settings.separator || '; ')));
 

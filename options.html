@@ -52,7 +52,7 @@
           <label>Separator <input type="text" id="separator" size="4"></label>
           <label><input type="checkbox" id="groupByColor"> Group my words by color</label>
           <label><input type="checkbox" id="uniqueOnly"> Remove duplicates</label>
-          <label><input type="checkbox" id="includeContext"> Add source sentence to AI prompts</label>
+          <label><input type="checkbox" id="includeContext"> Add the source sentence to AI requests</label>
         </div>
       </div>
 
@@ -134,11 +134,11 @@
         </div>
       </div>
       <div class="card">
-        <h2>AI prompt templates</h2>
+        <h2>AI Dictionary &amp; AI Translation templates</h2>
         <p class="tiny">Use <code>{{ITEMS}}</code> where the word list should go. Leave as is for the default Cambridge-style prompts.</p>
         <div class="grid2">
-          <div><div class="label">English prompt</div><textarea id="promptEn" class="prompt-ta"></textarea></div>
-          <div><div class="label">Bangla prompt</div><textarea id="promptBn" class="prompt-ta"></textarea></div>
+          <div><div class="label">📘 AI Dictionary (English)</div><textarea id="promptEn" class="prompt-ta"></textarea></div>
+          <div><div class="label">🇧🇩 AI Translation (বাংলা)</div><textarea id="promptBn" class="prompt-ta"></textarea></div>
         </div>
         <div class="btn-row">
           <button id="savePrompts" class="primary">Save prompts</button>
@@ -166,7 +166,7 @@
             <li>Select text on any page → click a color in the small bar.</li>
             <li>Click a highlight to recolor, pronounce, copy or remove it. Select across highlights → ⌫ to remove many.</li>
             <li>Popup → <b>Auto-select</b> marks advanced words (cyan) and phrases (violet) automatically. Click one → <b>+ Save</b> or <b>Ignore</b>.</li>
-            <li>Here in <b>Word boxes</b>, filter and copy your lists or an AI prompt (English or বাংলা) and paste it into ChatGPT, Claude or Gemini.</li>
+            <li>Here in <b>Word boxes</b>, filter and copy your lists, or click <b>AI Dictionary</b> / <b>AI Translation (বাংলা)</b>, and paste it into ChatGPT, Claude or Gemini.</li>
             <li>Turn the extension off for a site from the popup, or choose "Only sites I choose" in Settings.</li>
           </ol>
           <p class="tiny">Shortcut: <b>Alt+Shift+H</b> highlights the selection with your active color.</p>

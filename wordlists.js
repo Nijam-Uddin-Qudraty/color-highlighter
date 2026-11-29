@@ -201,10 +201,12 @@ as a corollary; by virtue of; for all intents and purposes; in the absence of; i
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '\\-'); }
 
   const phraseRegex = new RegExp('\\b(?:' + PHRASES.map(phraseSource).join('|') + ')\\b', 'gi');
-  const weakRegex = new RegExp('\\b(?:' + WEAK.map(w => esc(w[0]).replace(/\\-/g, '-')).join('|') + ')\\b', 'gi');
+  const weakSource = w => esc(w).replace(/\\-/g, '[-\\s]?').replace(/'/g, "['’]").replace(/ /g, '[\\s\\u00A0]+');
+  const weakRegex = new RegExp('\\b(?:' + WEAK.map(w => weakSource(w[0])).join('|') + ')\\b', 'gi');
+  const weakKey = s => s.toLowerCase().replace(/[\s\u00A0]+/g, ' ').replace(/’/g, "'");
   const weakTips = Object.fromEntries(WEAK.map(w => [w[0], w[1]]));
 
   const phraseHead = str => str.toLowerCase().replace(/\s+/g, ' ');
 
-  return { levels, PHRASES, WEAK, lookup, phraseRegex, weakRegex, weakTips, phraseHead, count: Object.keys(levels).length };
+  return { levels, PHRASES, WEAK, lookup, phraseRegex, weakRegex, weakTips, weakKey, phraseHead, count: Object.keys(levels).length };
 })();

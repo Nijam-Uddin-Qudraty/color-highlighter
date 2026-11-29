@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2.0.0 – 2026-11-30
+- "No color" swatch moved to the front of the page color bar and made clearer
+- Simple prompts renamed "AI Dictionary" and "AI Translation (বাংলা)": word, pronunciation, type, meaning, family, synonyms, antonyms
+- Detection ignores extra spaces, line breaks, non-breaking spaces and curly apostrophes; highlights restore even if the page's spacing changes
 - Transparent "No color" option in the color suggestions and the page color bar removes highlights
 - "Only sites I choose": paste a link or domain to add it; the popup shows the last two added, the dashboard shows all
 - Word levels: "All levels" by default, or pick any mix of B2 / C1 / C2

@@ -76,7 +76,19 @@
       if (score > bestScore) { bestScore = score; best = i; }
       i = t.indexOf(h.text, i + 1);
     }
-    return best < 0 ? null : { start: best, end: best + len };
+    if (best >= 0) return { start: best, end: best + len };
+    // Fallback: same words, different spacing / line breaks / non-breaking spaces.
+    const words = h.text.trim().split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!words.length || !words[0]) return null;
+    const re = new RegExp(words.join('[\\s\\u00A0]+'), 'g');
+    let m, bestM = null;
+    guard = 0;
+    while ((m = re.exec(t)) && guard++ < 5000) {
+      const pre = t.slice(Math.max(0, m.index - (h.prefix || '').length), m.index);
+      const score = commonSuffix(pre, h.prefix || '') - Math.abs(m.index - (h.start || 0)) / 10000;
+      if (score > bestScore) { bestScore = score; bestM = { start: m.index, end: m.index + m[0].length }; }
+    }
+    return bestM;
   }
 
   // ---------- rendering ----------
@@ -223,7 +235,7 @@
       }
       if (settings.writerCheck) {
         const re = W.weakRegex; re.lastIndex = 0;
-        while ((m = re.exec(text))) hits.push({ s: m.index, e: m.index + m[0].length, kind: 'weak', head: m[0].toLowerCase() });
+        while ((m = re.exec(text))) hits.push({ s: m.index, e: m.index + m[0].length, kind: 'weak', head: W.weakKey(m[0]) });
       }
       if (!hits.length) continue;
       // Resolve overlaps: phrases beat words beat writer-check.
@@ -436,9 +448,9 @@
         data-color="${p.color}" title="${escHtml(p.name)}" style="background:${p.color}"></button>`).join('');
     let body = '';
     if (toolbarMode === 'selection') {
-      body = swatches + `<button class="act clearsw" data-act="erase" title="Transparent — remove highlights in the selection"></button>`;
+      body = `<button class="act clearsw" data-act="erase" title="No color — remove highlights in the selection"></button><span class="div"></span>` + swatches;
     } else if (toolbarMode === 'mark') {
-      body = swatches + `<button class="act clearsw" data-act="delete" title="Transparent — remove this highlight"></button><span class="div"></span>
+      body = `<button class="act clearsw" data-act="delete" title="No color — remove this highlight"></button><span class="div"></span>` + swatches + `<span class="div"></span>
         <button class="act" data-act="speak" title="Pronounce">🔊</button>
         <button class="act" data-act="copy" title="Copy text">⧉</button>
         <button class="act" data-act="delete" title="Remove highlight">✕</button>`;
@@ -463,9 +475,9 @@
         .act{background:transparent;border:0;color:#e8eaed;cursor:pointer;font-size:14px;min-width:24px;height:24px;border-radius:6px;padding:0 4px}
         .act.wide{font-size:12px;font-weight:600;padding:0 7px;background:rgba(255,255,255,.08)}
         .act:hover{background:rgba(255,255,255,.16)}
-        .act.clearsw{width:20px;height:20px;min-width:20px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.35);
-          background:linear-gradient(135deg,transparent 45%,#ff6b6b 45%,#ff6b6b 55%,transparent 55%),repeating-conic-gradient(#fff 0 25%,#cfd4da 0 50%) 0 0/8px 8px}
-        .act.clearsw:hover{transform:scale(1.15);background-color:transparent}
+        .act.clearsw{width:20px;height:20px;min-width:20px;border-radius:50%;padding:0;border:2px solid #fff;
+          background:linear-gradient(135deg,#fff 0 42%,#e03131 42% 58%,#fff 58% 100%)}
+        .act.clearsw:hover{transform:scale(1.15);background:linear-gradient(135deg,#fff 0 42%,#e03131 42% 58%,#fff 58% 100%)}
         .info{font-size:12px;padding:0 4px;max-width:260px;line-height:1.3}
         .info b{color:#99E9F2;margin-left:4px}
       </style>

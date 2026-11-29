@@ -10,10 +10,11 @@ This guide walks you through installing the extension and using every feature. I
 5. [Auto-select advanced words and phrases](#5-auto-select-advanced-words-and-phrases)
 6. [Choose which websites it runs on](#6-choose-which-websites-it-runs-on)
 7. [The Word dashboard](#7-the-word-dashboard)
-8. [Learn words with AI (English and বাংলা)](#8-learn-words-with-ai-english-and-বাংলা)
+8. [AI Dictionary and AI Translation (বাংলা)](#8-ai-dictionary-and-ai-translation-বাংলা)
 9. [Back up and update](#9-back-up-and-update)
 10. [Tips for IELTS learners, writers and journalists](#10-tips-for-ielts-learners-writers-and-journalists)
-11. [Troubleshooting](#11-troubleshooting)
+11. [How the detectors work](#11-how-the-detectors-work)
+12. [Troubleshooting](#12-troubleshooting)
 
 ---
 
@@ -88,24 +89,35 @@ Open it with the popup's **Open dashboard →** button, or right-click the exten
   - **Merged** combines whichever boxes you tick and removes duplicates.
   - Filter by color, level, website or search text.
   - **Separator:** the default is `; `. Type `\n` to put each word on its own line.
-  - Each box has **Copy**, **AI prompt · English**, **AI prompt · বাংলা** and **Download**.
+  - Each box has **Copy**, **📘 AI Dictionary**, **🇧🇩 AI Translation · বাংলা** and **Download**.
 - **All words:** every word, with the sentence it came from. Each one has 🔊, an EN or বা prompt, a recolor option, Ignore and Delete.
 - **Settings:** site lists, auto-select options, ignored words, prompt templates and backups.
 
-## 8. Learn words with AI (English and বাংলা)
-1. Click **AI prompt · English** or **AI prompt · বাংলা** on any box, word, or the popup.
-2. The prompt is copied. Paste it into **ChatGPT, Claude or Gemini**.
-3. The AI explains each word using the **Cambridge Dictionary**:
-   - pronunciation
-   - every part of speech, each with its definition, CEFR level and examples
-   - word family, collocations, synonyms and antonyms
-   - what it means in the sentence where you found it
-4. The **Bangla prompt** adds:
-   - বাংলা অর্থ (the Bangla meaning) and a Bangla explanation
-   - Bangla translations of the examples
-   - the closest Bangla synonyms, each with its simple English word in brackets, e.g. প্রচুর (plenty)
+## 8. AI Dictionary and AI Translation (বাংলা)
+These buttons copy a short **dictionary request** for your words. Paste it into ChatGPT, Claude or Gemini.
 
-You can edit both prompts in **Dashboard → Settings → AI prompt templates**.
+**📘 AI Dictionary** asks for exactly these lines per word, with nothing extra:
+```
+Word:
+Pronunciation:   (UK and US IPA)
+Word type:       (every type it is used as)
+Meaning:         (one short line per word type)
+Word family:
+Synonyms:
+Antonyms:
+```
+
+**🇧🇩 AI Translation (বাংলা)** asks for the same lines, plus:
+- **বাংলা অর্থ:** a short Bangla meaning for each word type
+- **বাংলা সমার্থক শব্দ:** Bangla synonyms, each with its simple English word in brackets, e.g. প্রচুর (plenty)
+
+Where to find the buttons:
+- **Popup:** the *Auto-select* tab (this page's auto-found words) and the *This page* tab (your highlights)
+- **Dashboard:** every word box (*My selections*, *Auto words*, *Auto phrases*, *Merged*) and every word in *All words*
+
+**Options:**
+- To also send the sentence where you found each word, tick *Add the source sentence to AI requests* in Word boxes. It's off by default to keep the request short.
+- To change the wording, go to Dashboard → Settings → *AI Dictionary & AI Translation templates*. Keep `{{ITEMS}}` where the word list should go.
 
 ## 9. Back up and update
 - **Back up:** Dashboard → Settings → **Export backup (.json)**. Restore it with **Import backup**.
@@ -122,7 +134,36 @@ You can edit both prompts in **Dashboard → Settings → AI prompt templates**.
 - **Writers:** turn on *Writer check* while reading your own published drafts to find weak or wordy words.
 - **Journalists:** use *Advanced phrases* to collect strong headline verbs and collocations from quality papers.
 
-## 11. Troubleshooting
+## 11. How the detectors work
+Everything runs **inside your browser** with built-in lists. Nothing is sent online.
+
+**Advanced words (cyan)**
+- Every word on the page with **4 or more letters** is checked against a list of about 900 words tagged B2, C1 or C2.
+- Word endings are understood: *mitigated, mitigates, mitigating* → **mitigate**; *scrutinized* → **scrutinise**; *studies* → *study*; *committed* → *commit*.
+- British and American spellings both match (*-ise / -ize*, *-our / -or*, *-yse / -yze*).
+- Capital letters don't matter, and a trailing *'s* is ignored.
+
+**Advanced phrases (violet)**
+- The page text is matched against about 160 phrases, ignoring capital letters.
+- **Spacing doesn't matter:** extra spaces, line breaks and non-breaking spaces between words still match. For example, `shed   light on` and `shed` + new line + `light on` both work.
+- Hyphens are optional: *cutting-edge* = *cutting edge*.
+- The first verb can change form: *play / plays / played / playing a pivotal role*.
+- Some phrases accept alternatives: *play a (key / crucial / vital / pivotal…) role*, *a sharp (rise / decline) in*.
+
+**Writer check (red wavy)**
+- Works like the phrase detector, so spacing doesn't matter, and both straight ' and curly ’ apostrophes match (*today's* = *today’s*).
+
+**Your own highlights**
+- Spaces at the start or end of a selection are trimmed automatically.
+- To bring a highlight back, the extension looks for the exact text plus a few words around it. If the page later changes only its **spacing or line breaks**, it still finds the text.
+
+**Known limits**
+- A phrase is detected only when all its words sit in the same piece of text. If a website puts **part of a phrase inside a link or in bold**, e.g. "shed **light** on", that phrase is skipped.
+- Auto-select doesn't run inside text boxes, code blocks or editable areas.
+- To keep pages fast, at most 3,000 auto marks are added per page.
+- The word lists are curated, not a full dictionary, and the CEFR levels are approximate.
+
+## 12. Troubleshooting
 | Problem | Fix |
 |---|---|
 | The color bar doesn't appear | Reload the tab. Check that *Show color bar when I select text* is on and the site isn't turned off. |

@@ -179,14 +179,14 @@ function renderBoxes() {
     box.querySelector('[data-count]').textContent = d.items[k].length;
     const acts = box.querySelector('.box-actions');
     acts.innerHTML = `<button class="ghost" data-a="copy">Copy</button>
-      <button class="ghost" data-a="en">AI prompt · English</button>
-      <button class="ghost bn" data-a="bn">AI prompt · বাংলা</button>
+      <button class="ghost" data-a="en">📘 AI Dictionary</button>
+      <button class="ghost bn" data-a="bn">🇧🇩 AI Translation · বাংলা</button>
       <button class="ghost" data-a="dl">Download</button>`;
     acts.querySelector('[data-a=copy]').onclick = () => copy(d.text[k]);
     acts.querySelector('[data-a=dl]').onclick = () => download(`${k}-words.txt`, d.text[k], 'text/plain');
     ['en', 'bn'].forEach(lang => acts.querySelector(`[data-a=${lang}]`).onclick = () => {
       if (!d.items[k].length) return toast('This box is empty.');
-      copy(HLX.buildPrompt(lang, d.items[k], settings), `${lang === 'bn' ? 'Bangla' : 'English'} prompt copied — paste into ChatGPT, Claude or Gemini`);
+      copy(HLX.buildPrompt(lang, d.items[k], settings), `${lang === 'bn' ? 'AI Translation (Bangla)' : 'AI Dictionary'} copied — paste into ChatGPT, Claude or Gemini`);
     });
   });
 }
@@ -207,8 +207,8 @@ function renderList() {
     const row = document.createElement('div');
     row.className = 'item';
     const promptBtns = `<button class="icon" data-a="speak" title="Pronounce">🔊</button>
-      <button class="icon" data-a="en" title="Copy English AI prompt for this word">EN</button>
-      <button class="icon bn" data-a="bn" title="Copy Bangla AI prompt for this word">বা</button>`;
+      <button class="icon" data-a="en" title="AI Dictionary — copy a dictionary request for this word">📘</button>
+      <button class="icon bn" data-a="bn" title="AI Translation (Bangla) — copy a Bangla dictionary request for this word">বা</button>`;
     if (state.listKind === 'mine') {
       const opts = settings.palette.map(p => `<option value="${p.color}" ${p.color.toUpperCase() === h.color.toUpperCase() ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
       const custom = settings.palette.some(p => p.color.toUpperCase() === h.color.toUpperCase()) ? '' : `<option value="${h.color}" selected>${esc(h.color)}</option>`;

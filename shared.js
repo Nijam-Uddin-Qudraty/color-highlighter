@@ -38,33 +38,35 @@ globalThis.HLX = globalThis.HLX || (() => {
   const REPO_URL = 'https://github.com/Nijam-Uddin-Qudraty/color-highlighter';
   const GUIDE_URL = REPO_URL + '/blob/main/docs/GUIDE.md';
 
-  const PROMPT_EN = `You are my English vocabulary tutor. For every word or phrase in the list below, use the Cambridge Dictionary as your main source (use Oxford Learner's or Merriam-Webster only if Cambridge does not list it) and give:
+  const PROMPT_EN = `Act as an English dictionary. For each word or phrase below, give ONLY these lines, with no extra explanation or examples:
 
-1. The word/phrase with pronunciation (UK and US IPA).
-2. Every part of speech it is commonly used as (noun, verb, adjective, adverb...). If it is used as more than one part of speech, give each one separately.
-3. For each part of speech: a clear learner-friendly definition, its CEFR level (A1–C2), and 2 natural example sentences — one academic / IELTS-style and one news or everyday style.
-4. Word family (noun / verb / adjective / adverb forms) and common collocations.
-5. Synonyms and antonyms, with a short note on differences in tone or formality.
-6. If I give the sentence where I found the word, explain what it means in that exact context.
+Word:
+Pronunciation: (UK and US IPA)
+Word type: (noun / verb / adjective / adverb … — list every type it is used as)
+Meaning: (one short line for each word type)
+Word family:
+Synonyms:
+Antonyms:
 
-Keep it well formatted with a heading per word. Here is my list:
+Use the Cambridge Dictionary as the source. Keep each item short and use the same format for every word.
 
+Words:
 {{ITEMS}}`;
 
-  const PROMPT_BN = `You are my English vocabulary tutor for a Bangla (Bengali) speaker. For every word or phrase in the list below, use the Cambridge Dictionary as your main source (use Oxford Learner's or Merriam-Webster only if Cambridge does not list it) and give:
+  const PROMPT_BN = `Act as an English to Bangla dictionary. For each word or phrase below, give ONLY these lines, with no extra explanation or examples:
 
-1. The word/phrase with pronunciation (UK and US IPA) and a Bangla pronunciation guide.
-2. Every part of speech it is commonly used as (noun, verb, adjective, adverb...). If it is used as more than one part of speech, give each one separately.
-3. For each part of speech:
-   • English definition and its CEFR level (A1–C2)
-   • বাংলা অর্থ (Bangla meaning) and a short Bangla explanation (বাংলা ব্যাখ্যা) of how it is used
-   • 2 example sentences in English, each followed by its Bangla translation
-4. Closest Bangla synonyms (সমার্থক শব্দ), each followed by its common, simple English equivalent in brackets — for example: প্রচুর (plenty), বিশাল (huge).
-5. English synonyms and antonyms, word family and common collocations.
-6. If I give the sentence where I found the word, explain its meaning in that context in Bangla.
+Word:
+Pronunciation: (IPA and Bangla spelling)
+Word type: (noun / verb / adjective / adverb … — list every type it is used as)
+বাংলা অর্থ: (short Bangla meaning for each word type)
+Word family:
+Synonyms: (English)
+বাংলা সমার্থক শব্দ: (Bangla synonyms, each with its simple English word in brackets, e.g. প্রচুর (plenty))
+Antonyms:
 
-Keep it well formatted with a heading per word. Here is my list:
+Use the Cambridge Dictionary as the source. Keep each item short and use the same format for every word.
 
+Words:
 {{ITEMS}}`;
 
   const DEFAULT_SETTINGS = {
@@ -86,7 +88,7 @@ Keep it well formatted with a heading per word. Here is my list:
     writerCheck: true,
     levels: ['B2', 'C1', 'C2'], // CEFR levels marked by auto words (all by default)
     ignoredWords: [],
-    includeContext: true,
+    includeContext: false, // add the source sentence to AI prompts
     promptEn: '',          // empty = default template
     promptBn: ''
   };

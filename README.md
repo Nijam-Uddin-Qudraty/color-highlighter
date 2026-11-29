@@ -1,6 +1,6 @@
 # Color Highlighter – Vocabulary Builder
 
-A free Chrome extension for highlighting words and sentences on any web page in different colors. It can also find advanced English words and phrases for you automatically, and it turns your word lists into ready-made AI prompts for learning them, in **English** or **Bangla (বাংলা)**.
+A free Chrome extension for highlighting words and sentences on any web page in different colors. It can also find advanced English words and phrases for you automatically, and it turns your word lists into one-click **AI Dictionary** and **AI Translation (বাংলা)** requests.
 
 It's built for IELTS candidates, English learners, writers and journalists. Everything stays in your own browser: no account, no server, no tracking.
 
@@ -50,22 +50,17 @@ It's built for IELTS candidates, English learners, writers and journalists. Ever
 - **Word boxes:** separate boxes for **My selections**, **Auto words** and **Auto phrases**, plus a **Merged** box that combines whichever lists you tick and removes duplicates.
   - Filter by color, CEFR level, page or search text.
   - Choose your own separator (default `; `; type `\n` for one item per line). Options to group by color and remove duplicates.
-  - Every box has **Copy**, **AI prompt · English**, **AI prompt · বাংলা** and **Download**.
+  - Every box has **Copy**, **📘 AI Dictionary**, **🇧🇩 AI Translation · বাংলা** and **Download**.
 - **All words:** a list of every highlight and auto-found word, with the sentence it came from, pronunciation, single-word EN/BN prompts, recolor, ignore and delete.
 - **Settings:** site lists, auto-select options, ignored words, editable prompt templates, and backup export/import.
 
-### AI learning prompts
-The prompts ask the AI to use the **Cambridge Dictionary** (falling back to Oxford or Merriam-Webster) and to give:
-- pronunciation (UK/US IPA)
-- **every part of speech** the word is used as, each with its own definition, CEFR level and examples
-- word family, collocations, synonyms and antonyms
-- the meaning in the **exact sentence where you found it** (the extension saves that sentence for you)
+### 📘 AI Dictionary and 🇧🇩 AI Translation (বাংলা)
+One click copies a short dictionary request for your words. Paste it into ChatGPT, Claude or Gemini.
 
-The **Bangla prompt** adds the বাংলা অর্থ, a Bangla explanation, Bangla translations of the examples, and the closest **Bangla synonyms, each with its plain English word in brackets**, e.g. প্রচুর (plenty).
+- **AI Dictionary:** word, pronunciation, word type (all types), short meaning, word family, synonyms, antonyms. Nothing extra.
+- **AI Translation (বাংলা):** the same, plus a বাংলা অর্থ and Bangla synonyms, each with its plain English word in brackets, e.g. প্রচুর (plenty).
 
-Copy a prompt, then paste it into ChatGPT, Claude, Gemini or any other AI chat.
-
-For a walkthrough of every feature, see the **[guide](docs/GUIDE.md)**.
+Both templates can be edited in Dashboard → Settings. How the word and phrase detectors work (spacing, word forms, limits) is explained in the [guide](docs/GUIDE.md#11-how-the-detectors-work).
 
 ---
 
